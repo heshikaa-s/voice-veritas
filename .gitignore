@@ -1,0 +1,68 @@
+# =============================================================================
+# Voice Veritas — Root .gitignore
+# Place this file at VoiceVeritas/.gitignore
+# This single file covers both frontend and backend.
+# =============================================================================
+
+# =============================================================================
+# CREDENTIALS — never commit these under any circumstances
+# =============================================================================
+**/.env
+**/firebaseKey.json
+
+# =============================================================================
+# DATASET — audio files are large binary files, not suitable for Git
+# Share your dataset via Google Drive or Kaggle instead
+# Add a note in README.md explaining where to download it
+# =============================================================================
+dataset/
+
+# =============================================================================
+# PYTHON
+# =============================================================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# Temp audio uploads from Flask
+backend/temp/
+
+# =============================================================================
+# MODEL FILES — .h5 is 171MB, too large for GitHub (100MB limit)
+# .pkl is only 268 bytes — intentionally included in the repo
+# Download the .h5 from Google Drive (see README.md)
+# =============================================================================
+backend/model/*.h5
+backend/model/*.keras
+
+# Keep the folder, .gitkeep, and label_encoder.pkl
+!backend/model/.gitkeep
+
+# =============================================================================
+# NODE / REACT
+# =============================================================================
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.js
+frontend/coverage/
+frontend/build/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# =============================================================================
+# EDITOR & OS — personal settings, not relevant to other developers
+# =============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

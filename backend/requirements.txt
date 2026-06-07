@@ -1,0 +1,26 @@
+# =============================================================================
+# Voice Veritas — Backend API Dependencies
+# Install with: pip install -r requirements.txt
+# =============================================================================
+
+# Web framework
+Flask==3.0.3
+Flask-Cors==4.0.1
+
+# Deep learning
+tensorflow==2.15.0
+
+# Audio processing
+librosa==0.10.2
+soundfile==0.12.1
+
+# Numerical / ML
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.4.2
+
+# Firebase admin SDK
+firebase-admin==6.5.0
+
+# WSGI utilities (used by Flask internally)
+werkzeug==3.0.3

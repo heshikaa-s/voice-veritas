@@ -1,0 +1,12 @@
+# =============================================================================
+# Voice Veritas — Training-Only Dependencies
+# Install with: pip install -r requirements-train.txt
+# Only needed when running train_model.py — not needed for the Flask API.
+# =============================================================================
+
+# Install base requirements first
+-r requirements.txt
+
+# Plotting — only used in train_model.py for confusion matrix
+matplotlib==3.9.0
+seaborn==0.13.2

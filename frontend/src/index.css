@@ -1,0 +1,47 @@
+/* =============================================================================
+   Voice Veritas — Global Styles
+   
+   ISSUE #2 FIX: Added global box-sizing reset — was removed from Home.css
+   where it didn't belong, but never added here. Without this, padding causes
+   elements to overflow their containers across the whole app.
+   
+   ISSUE #3 FIX: Added overflow-x hidden to prevent horizontal scrollbars
+   on mobile when elements accidentally overflow.
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #111;
+  color: #f0f0f0;
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Remove default list styles globally — each component adds its own */
+ul, ol {
+  list-style: none;
+}
+
+/* Remove default button styles — each component styles its own */
+button {
+  font-family: inherit;
+}

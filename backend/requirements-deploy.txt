@@ -1,0 +1,11 @@
+# =============================================================================
+# Voice Veritas — Production Deployment Dependencies
+# Install with: pip install -r requirements-deploy.txt
+# Only needed when deploying to a Linux server (not for local development).
+# =============================================================================
+
+# Install base requirements first
+-r requirements.txt
+
+# Production WSGI server — Linux only, do not install on Windows
+gunicorn==22.0.0

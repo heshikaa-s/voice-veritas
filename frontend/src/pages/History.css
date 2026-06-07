@@ -1,0 +1,179 @@
+/* =============================================================================
+   Voice Veritas — History Page Styles
+
+   ISSUES FIXED:
+   8.  Absolute Windows path "D:/VoiceVeritas/..." — replaced with relative path
+   9.  animateBg on container rotated table/text colors — moved to ::before
+   10. Global button and h1 styles leaked to other pages — scoped to container
+   11. Dead .filters class (old name, never used in JSX) — removed
+   12. .filter-dropdown defined twice — deduplicated
+   ============================================================================= */
+
+.history-container {
+  width: 100vw;
+  min-height: 100vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  overflow-y: auto;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* ISSUE #8 FIX: Relative path instead of absolute Windows path
+   ISSUE #9 FIX: Animate only background via ::before, not the container */
+.history-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  /* ISSUE #8 FIX: was "D:/VoiceVeritas/frontend/src/assets/wave5.gif" */
+  background: url('../assets/wave5.gif') no-repeat center center / cover;
+  background-color: #0a0a0a;
+  animation: animateBg 5s linear infinite;
+  z-index: 0;
+}
+
+.history-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes animateBg {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ISSUE #10 FIX: Scoped to .history-title instead of global h1
+   Global h1 { color: yellow } was overriding styles in other pages */
+.history-title {
+  color: #ffcc00;
+  margin-bottom: 20px;
+  margin-top: 60px;
+}
+
+.filters-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 90%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.search-bar {
+  width: 60%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ffcc00;
+  background: #222;
+  color: white;
+  border-radius: 4px;
+}
+
+/* ISSUE #12 FIX: Was defined twice — deduplicated into one rule */
+.filter-dropdown {
+  padding: 10px;
+  font-size: 16px;
+  background: #222;
+  color: white;
+  border: 1px solid #ffcc00;
+  border-radius: 4px;
+}
+
+.filter-dropdown option {
+  background: #111;
+  color: white;
+}
+
+/* Status messages — loading, empty, error */
+.history-status {
+  color: #aaa;
+  font-size: 1rem;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.history-error {
+  color: #ff4444;
+  font-size: 1rem;
+  margin-top: 40px;
+  text-align: center;
+  background: rgba(255, 68, 68, 0.1);
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+/* Table */
+.history-table {
+  width: 90%;
+  border-collapse: collapse;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.history-table th,
+.history-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.history-table th {
+  background: #003080;
+  color: #ffcc00;
+}
+
+/* Result colors — scoped to table cells, not global td */
+.history-table td.result-fake {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.history-table td.result-real {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+/* ISSUE #10 FIX: Scoped download button — was global button {} */
+.download-btn {
+  padding: 8px 12px;
+  background: #ffcc00;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #000;
+  transition: background-color 0.2s ease;
+}
+
+.download-btn:hover {
+  background: #ffd700;
+}
+
+/* Back button */
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background-color: #ffcc00;
+  color: #000;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  z-index: 2;
+}
+
+.back-button:hover {
+  background-color: #ffd700;
+}

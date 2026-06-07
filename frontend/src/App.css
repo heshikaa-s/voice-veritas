@@ -1,0 +1,84 @@
+/* =============================================================================
+   Voice Veritas — Global App Styles
+
+   ISSUES FIXED:
+   5. a:hover added underline to ALL links including button-styled nav links
+      Fixed: only apply underline to plain text links, not button-class links
+   Added: auth-loading and not-found styles
+   ============================================================================= */
+
+/* Global container */
+.app-container {
+  font-family: 'Arial', sans-serif;
+  color: #f0f0f0;
+  background-color: #111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* Global link styling */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ISSUE #5 FIX: Only underline plain text links, not button-styled ones.
+   Any <a> with a class (nav links styled as buttons) is excluded. */
+a:not([class]):hover {
+  text-decoration: underline;
+}
+
+/* Auth loading state — shown while Firebase checks login status */
+.auth-loading {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #111;
+  color: #ffcc00;
+  font-size: 1.2rem;
+}
+
+/* 404 Not Found page */
+.not-found {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #111;
+  color: #fff;
+  text-align: center;
+  gap: 16px;
+}
+
+.not-found h1 {
+  font-size: 6rem;
+  color: #ffcc00;
+  margin: 0;
+}
+
+.not-found p {
+  font-size: 1.2rem;
+  color: #aaa;
+  margin: 0;
+}
+
+.not-found a {
+  color: #ffcc00;
+  font-size: 1rem;
+  border: 1px solid #ffcc00;
+  padding: 8px 20px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.not-found a:hover {
+  background-color: rgba(255, 204, 0, 0.1);
+  text-decoration: none;
+}

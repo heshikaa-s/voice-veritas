@@ -1,0 +1,247 @@
+/* =============================================================================
+   Voice Veritas — Dashboard Page Styles
+
+   ISSUES FIXED:
+   6. animateBg on container rotated sidebar/content colors — moved to ::before
+   7. Sidebar link padding was 25px (enormous) — changed to 10px 16px
+   Added: stats grid, logout button, upload CTA styles
+   ============================================================================= */
+
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ISSUE #6 FIX: Animate only background layer */
+.dashboard-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/wave2.gif') no-repeat center center / cover;
+  background-color: #0a0a0a;
+  animation: animateBg 5s linear infinite;
+  z-index: 0;
+}
+
+.dashboard-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes animateBg {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* =========================================================================
+   Sidebar
+   ========================================================================= */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 16px;
+}
+
+.sidebar-title {
+  font-size: 20px;
+  color: #ffcc00;
+  margin-bottom: 32px;
+  padding-left: 8px;
+  letter-spacing: 1px;
+}
+
+.sidebar-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  flex: 1;
+}
+
+.sidebar-nav li {
+  margin-bottom: 8px;
+}
+
+.sidebar-link {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* ISSUE #7 FIX: Was 25px on all sides — way too large */
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link i {
+  font-size: 16px;
+  color: #ffcc00;
+  width: 18px;
+  text-align: center;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(255, 204, 0, 0.1);
+  color: #ffcc00;
+}
+
+/* ISSUE #3 FIX: Logout button at bottom of sidebar */
+.logout-btn {
+  margin-top: auto;
+  width: 100%;
+  background: none;
+  border: 1px solid #555;
+  color: #aaa;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: rgba(255, 68, 68, 0.1);
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+.logout-btn i {
+  font-size: 16px;
+}
+
+/* =========================================================================
+   Content Area
+   ========================================================================= */
+.content {
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.welcome-message {
+  margin-bottom: 40px;
+}
+
+.welcome-message h1 {
+  font-size: 2rem;
+  color: #ffcc00;
+  margin-bottom: 8px;
+}
+
+.welcome-message p {
+  font-size: 1.1rem;
+  color: #bbb;
+}
+
+/* =========================================================================
+   ISSUE #5 FIX: Stats grid — replaces placeholder text
+   ========================================================================= */
+.overview {
+  width: 100%;
+  max-width: 700px;
+}
+
+.overview h2 {
+  font-size: 1.3rem;
+  color: #ffcc00;
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-card.real {
+  border-color: rgba(76, 175, 80, 0.4);
+  background: rgba(76, 175, 80, 0.07);
+}
+
+.stat-card.fake {
+  border-color: rgba(255, 68, 68, 0.4);
+  background: rgba(255, 68, 68, 0.07);
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffcc00;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Upload CTA button */
+.upload-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffcc00;
+  color: #111;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.upload-cta:hover {
+  background: #ffd700;
+  transform: scale(1.03);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .sidebar {
+    width: 60px;
+    padding: 16px 8px;
+  }
+
+  .sidebar-title,
+  .sidebar-link span,
+  .logout-btn span {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

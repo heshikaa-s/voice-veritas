@@ -1,0 +1,202 @@
+/* Voice Veritas — Results Page Styles */
+
+.results-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: #fff;
+  padding: 20px;
+  position: relative;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.results-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('../assets/wave4.gif') no-repeat center center / cover;
+  background-color: #0a0a0a;
+  animation: animateBg 5s linear infinite;
+  z-index: 0;
+}
+
+.results-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes animateBg {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background-color: #ffcc00;
+  color: #000;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  z-index: 2;
+}
+
+.back-button:hover {
+  background-color: #ffd700;
+}
+
+.results-header {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.results-header h1 {
+  font-size: 2.5rem;
+  color: #ffcc00;
+}
+
+.results-header p {
+  font-size: 1.2rem;
+  color: #bbb;
+}
+
+.details-section {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  width: 80%;
+  max-width: 600px;
+  color: #fff;
+}
+
+.details-section h2 {
+  color: #ffcc00;
+  margin-bottom: 12px;
+}
+
+.details-section ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+}
+
+.details-section li {
+  margin: 8px 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.pdf-button {
+  margin-top: 10px;
+  background-color: #ffcc00;
+  color: #000;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.pdf-button:hover:not(:disabled) {
+  background-color: #ffd700;
+}
+
+.pdf-button:disabled {
+  background-color: #555;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.verdict-card {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  width: 80%;
+  max-width: 600px;
+  margin-bottom: 20px;
+}
+
+.verdict-title {
+  font-size: 1.5rem;
+  color: #ffcc00;
+  margin-bottom: 15px;
+}
+
+.verdict-status {
+  font-size: 1.8rem;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.verdict-status.real {
+  color: #fff;
+  background: #2e7d32;
+}
+
+.verdict-status.fake {
+  color: #fff;
+  background: #c62828;
+}
+
+
+.verdict-status.neutral {
+  color: #aaa;
+  background: #333;
+}
+
+.popup-success {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #2e7d32;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Added: error popup for Firestore save failures */
+.popup-error {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #c62828;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

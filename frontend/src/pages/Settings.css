@@ -1,0 +1,242 @@
+/* =============================================================================
+   Voice Veritas — Settings Page Styles
+   FIXED: animateBg on container → ::before, proper scrollable layout
+   ============================================================================= */
+
+.settings-container {
+  width: 100vw;
+  min-height: 100vh;
+  position: relative;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.settings-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('../assets/wave1.gif') no-repeat center center / cover;
+  background-color: #0a0a0a;
+  animation: animateBg 5s linear infinite;
+  z-index: 0;
+}
+
+.settings-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes animateBg {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: none;
+  color: #ffcc00;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.back-button:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.settings-content {
+  width: 100%;
+  max-width: 620px;
+  padding: 60px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.settings-title {
+  font-size: 2rem;
+  color: #ffcc00;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* Sections */
+.settings-section {
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-heading {
+  font-size: 1.1rem;
+  color: #ffcc00;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2a2a2a;
+  margin: 0;
+}
+
+/* Form */
+.settings-content.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-content.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ccc;
+}
+
+.settings-content.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid #444;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.settings-content.form-group input:focus {
+  border-color: #ffcc00;
+}
+
+.readonly-input {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input-hint {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Inline messages */
+.inline-msg {
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.inline-msg.success {
+  background: rgba(76, 175, 80, 0.15);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #81c784;
+}
+
+.inline-msg.error {
+  background: rgba(255, 68, 68, 0.12);
+  border: 1px solid rgba(255, 68, 68, 0.35);
+  color: #ef9a9a;
+}
+
+/* Buttons */
+.yellow-btn {
+  padding: 10px 22px;
+  background: #ffcc00;
+  color: #111;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-self: flex-start;
+}
+
+.yellow-btn:hover:not(:disabled) {
+  background: #e6b800;
+  transform: scale(1.03);
+}
+
+.yellow-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Danger Zone */
+.danger-section {
+  border-color: rgba(255, 68, 68, 0.3);
+}
+
+.danger-heading {
+  color: #ef5350;
+  border-bottom-color: rgba(255, 68, 68, 0.2);
+}
+
+.danger-description {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+.danger-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.red-btn {
+  padding: 10px 22px;
+  background: transparent;
+  color: #ef5350;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1px solid #ef5350;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.red-btn:hover {
+  background: rgba(239, 83, 80, 0.1);
+  transform: scale(1.03);
+}
+
+/* Inline confirmation box */
+.confirm-box {
+  background: rgba(239, 83, 80, 0.08);
+  border: 1px solid rgba(239, 83, 80, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confirm-box p {
+  font-size: 14px;
+  color: #ffb3b3;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .settings-content { padding: 60px 16px 60px; }
+  .danger-buttons, .confirm-buttons { flex-direction: column; }
+  .yellow-btn, .red-btn { width: 100%; text-align: center; }
+}
